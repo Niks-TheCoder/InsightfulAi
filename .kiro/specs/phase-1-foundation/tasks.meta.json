@@ -1,0 +1,639 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Create monorepo directory skeleton and placeholder files": [
+      {
+        "executionId": "97c2d267-7128-4f77-bf36-9ac0498ee185",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578549214
+      },
+      {
+        "executionId": "97c2d267-7128-4f77-bf36-9ac0498ee185",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578653307
+      }
+    ],
+    "2.1 Create `infrastructure/docker/Dockerfile.backend`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578669772
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578676121
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578729689
+      }
+    ],
+    "2.2 Create `infrastructure/docker/Dockerfile.frontend`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578669821
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578679604
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578732808
+      }
+    ],
+    "2.3 Write `docker-compose.yml`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578669897
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578739659
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578816001
+      }
+    ],
+    "3. Set up environment configuration files": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578669947
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578682975
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578736009
+      }
+    ],
+    "4.1 Create `backend/requirements.txt` with all direct dependencies pinned to explicit versions": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578669990
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578819302
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579008743
+      }
+    ],
+    "4.2 Create `backend/app/core/config.py` — Pydantic `BaseSettings` class": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670037
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578822301
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579012392
+      }
+    ],
+    "4.3 Create `backend/app/core/database.py` — SQLAlchemy engine and session factory": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670076
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579016126
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579038794
+      }
+    ],
+    "4.4 Create `backend/app/main.py` — FastAPI application factory": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670118
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579041950
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579098798
+      }
+    ],
+    "5.1 Initialise Alembic: create `backend/alembic.ini` and `backend/alembic/env.py`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670157
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579045750
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579101963
+      }
+    ],
+    "5.2 Write `backend/alembic/versions/0001_baseline.py` — baseline migration": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670199
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579105395
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579146681
+      }
+    ],
+    "6. Implement GET /api/health endpoint": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670277
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579108349
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579452522
+      }
+    ],
+    "7. Checkpoint — verify backend starts and health endpoint responds": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670319
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579455812
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579564612
+      }
+    ],
+    "8.1 Create `frontend/package.json` with all required dependencies pinned": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670360
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579568708
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579609598
+      }
+    ],
+    "8.2 Create `frontend/tsconfig.json` with `\"strict\": true` and path alias `\"@/*\": [\"./*\"]`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670403
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579573000
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579613030
+      }
+    ],
+    "8.3 Create `frontend/next.config.ts`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670443
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579576925
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579616522
+      }
+    ],
+    "8.4 Create `frontend/lib/queryClient.ts` — TanStack Query singleton": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670491
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579619833
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579645026
+      }
+    ],
+    "8.5 Create `frontend/app/layout.tsx` — root server component layout": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670539
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579623163
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579648234
+      }
+    ],
+    "8.6 Create `frontend/components/Providers.tsx` — client component shim": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670611
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579651540
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579743724
+      }
+    ],
+    "9.1 Create `frontend/tailwind.config.ts`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670665
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579747331
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580116905
+      }
+    ],
+    "9.2 Create `frontend/app/globals.css`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670714
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579751172
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580120655
+      }
+    ],
+    "9.3 Initialise shadcn/ui": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670776
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580124834
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580223600
+      }
+    ],
+    "9.4 Create `frontend/components/ThemeProvider.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670839
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580127846
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580170896
+      }
+    ],
+    "10.1 Create `frontend/components/layout/Sidebar.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670893
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580227251
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580900722
+      }
+    ],
+    "10.2 Create `frontend/components/layout/TopNav.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578670953
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580230947
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580904780
+      }
+    ],
+    "10.3 Create `frontend/components/layout/AppShell.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671013
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580234757
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580908316
+      }
+    ],
+    "10.4 Create `frontend/app/(dashboard)/layout.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671097
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580911982
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580936880
+      }
+    ],
+    "10.5 Create all eight stub pages under `frontend/app/(dashboard)/`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671180
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580940153
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581093862
+      }
+    ],
+    "10.6 Create `frontend/app/not-found.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671245
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580943426
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581097312
+      }
+    ],
+    "10.7 Create `frontend/app/page.tsx`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671355
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580946591
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581101002
+      }
+    ],
+    "11. Implement Health Widget": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671426
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581104483
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581133140
+      }
+    ],
+    "12. Checkpoint — verify full stack wires up end-to-end": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671489
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581137015
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581321322
+      }
+    ],
+    "13.1 Write `backend/tests/test_health.py` — integration test using `httpx.AsyncClient`": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671541
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581326541
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795583360368
+      }
+    ],
+    "14. Write README": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671610
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581329904
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795583364139
+      }
+    ],
+    "15. Final checkpoint — full stack verification": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578671674
+      },
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795583367651
+      }
+    ],
+    "2. Write Docker Compose and Dockerfiles": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795578816081
+      }
+    ],
+    "4. Implement FastAPI backend shell": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579098929
+      }
+    ],
+    "5. Set up Alembic and baseline migration": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579146779
+      }
+    ],
+    "8. Bootstrap Next.js frontend shell": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795579743803
+      }
+    ],
+    "9. Configure design system": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795580223646
+      }
+    ],
+    "10. Build application shell and navigation": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795581101077
+      }
+    ],
+    "13. Write backend and frontend tests": [
+      {
+        "executionId": "9d6b6c43-aefb-49c4-83db-7086234828e4",
+        "chatSessionId": "sess_86498249-a511-4c90-96cd-48f7764979b1",
+        "timestamp": 1795583360478
+      }
+    ]
+  }
+}
