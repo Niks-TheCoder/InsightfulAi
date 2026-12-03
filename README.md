@@ -1,146 +1,188 @@
 # InsightFlow AI
 
-AI-powered data analytics platform for uploading, profiling, and generating insights from structured datasets.
+InsightFlow AI is a web application for securely uploading structured datasets,
+profiling and mapping their columns, exploring analytics, generating optional
+AI-assisted insights, and saving reports.
 
----
+## Requirements
 
-## Quick Start
+- Docker Desktop with its Linux engine running
+- Docker Compose v2 (`docker compose`)
+- Git, if cloning the repository
 
-1. Clone the repository
-   ```bash
-   git clone <repo-url>
-   cd insightflow-ai
-   ```
-2. Copy the example environment file
-   ```bash
-   cp .env.example .env
-   ```
-3. Open `.env` and fill in the required values (see [Environment Variables](#environment-variables) below)
-4. Start all services
-   ```bash
-   docker compose up
-   ```
-5. Apply database migrations
-   ```bash
-   docker compose exec -T backend alembic upgrade head
-   ```
+## Run locally with Docker Compose
 
----
+Run the following commands from the repository root in PowerShell.
 
-## Service Ports
+### 1. Configure the environment
 
-| Service   | URL                                    |
-|-----------|----------------------------------------|
-| Frontend  | http://localhost:3000                  |
-| Backend   | http://localhost:8001                  |
-| Database  | localhost:5433                         |
-| API Docs  | http://localhost:8001/api/docs         |
-
-The host ports are `3000` (frontend), `8001` (backend), and `5433` (PostgreSQL).
-The frontend receives only its public API URL, app name, internal backend URL,
-and `NODE_ENV`; backend secrets are not passed to the frontend container.
-
----
-
-## Environment Variables
-
-| Variable                | Required | Description                                                                 |
-|-------------------------|----------|-----------------------------------------------------------------------------|
-| `DATABASE_URL`          | Yes      | PostgreSQL connection string used by the backend                            |
-| `BACKEND_URL`           | Yes      | Internal Docker network URL of the backend service                          |
-| `NEXT_PUBLIC_API_URL`   | Yes      | Public URL of the backend API, used by the browser-side frontend            |
-| `NEXT_PUBLIC_APP_NAME`  | Yes      | Application display name shown in the UI                                    |
-| `CORS_ORIGINS`          | Yes      | Comma-separated list of allowed CORS origins for the backend                |
-| `SECRET_KEY`            | Yes      | Secret key for JWT signing and session security                             |
-| `OPENAI_API_KEY`        | No       | Optional — not required until Phase 7. Leave empty for Phase 1.             |
-| `POSTGRES_DB`           | Yes      | Name of the PostgreSQL database                                             |
-| `POSTGRES_USER`         | Yes      | PostgreSQL username                                                         |
-| `POSTGRES_PASSWORD`     | Yes      | PostgreSQL password                                                         |
-
----
-
-## Project Structure
-
-```
-insightflow-ai/
-├── backend/                  # FastAPI application
-│   ├── app/
-│   │   ├── ai/               # AI engine (Phase 7+)
-│   │   ├── analytics/        # Analytics engine (Phase 3+)
-│   │   ├── api/              # API route handlers
-│   │   ├── core/             # Configuration, database setup, shared utilities
-│   │   ├── models/           # SQLAlchemy ORM models
-│   │   ├── reports/          # Report generation (Phase 6+)
-│   │   ├── schemas/          # Pydantic request/response schemas
-│   │   ├── services/         # Business logic layer
-│   │   ├── visualizations/   # Visualisation engine (Phase 5+)
-│   │   └── workers/          # Background task workers
-│   ├── alembic/              # Database migrations
-│   └── tests/                # Backend test suite
-├── frontend/                 # Next.js application
-│   ├── app/                  # App Router pages and layouts
-│   ├── components/           # Shared UI components
-│   ├── features/             # Feature-scoped components and logic
-│   ├── hooks/                # Custom React hooks
-│   ├── lib/                  # API client and utilities
-│   ├── public/               # Static assets
-│   └── types/                # TypeScript type definitions
-├── infrastructure/
-│   └── docker/               # Dockerfiles and compose helpers
-├── docs/                     # Architecture notes and specifications
-├── sample-data/              # Example datasets for development
-├── docker-compose.yml        # Orchestrates all services
-├── .dockerignore             # Excludes secrets, docs, and generated files from image builds
-└── .env.example              # Template for required environment variables
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
 ```
 
----
+The copy command preserves an existing `.env`. Configure a strong, unique
+`SECRET_KEY` and keep `.env` private. The Compose defaults are for local
+development only. `OPENAI_API_KEY` is optional; without it, AI insight
+generation is unavailable while the rest of the application remains usable.
+For OpenRouter, use a newly generated OpenRouter key as `OPENAI_API_KEY`, set
+`OPENAI_BASE_URL=https://openrouter.ai/api/v1`, and choose an available model
+such as `OPENAI_MODEL=openai/gpt-4o-mini`.
 
-## Phase 1 Scope
+### 2. Build and start services
 
-### What is implemented
-
-- Project scaffolding: directory layout, Docker Compose configuration, and service wiring
-- Backend skeleton: FastAPI application with health check endpoint (`GET /health`)
-- Frontend skeleton: Next.js application with a health status page
-- Database: PostgreSQL service with Alembic migration support
-- Environment configuration: `.env.example` covering all required variables
-- Basic CORS configuration between frontend and backend
-
-### Not yet implemented
-
-The following features are planned for later phases and are **not** present in Phase 1:
-
-- **Authentication** — user registration, login, and JWT-based session management
-- **File upload** — CSV/Excel ingestion endpoint and storage handling
-- **Data profiling** — column type detection, null-rate analysis, and summary statistics
-- **Column mapping** — user-driven schema mapping interface
-- **Analytics engine** — trend detection, aggregation, and statistical computations
-- **AI engine** — OpenAI-powered insight generation and natural-language summaries
-- **Visualisation engine** — chart generation from profiled datasets
-- **Reporting** — PDF/HTML export of analysis results
-- **Analysis history** — persistent storage and retrieval of past analysis runs
-
----
-
-## Running Tests
-
-**Backend**
-```bash
-cd backend
-pytest
+```powershell
+docker compose up --build --detach
+docker compose ps
 ```
 
-**Frontend**
-```bash
-cd frontend
+### 3. Apply database migrations
+
+```powershell
+docker compose exec -T backend alembic upgrade head
+```
+
+### 4. Open the application
+
+- Frontend: <http://localhost:3000>
+- Backend health: <http://localhost:8001/api/health>
+- Interactive API documentation: <http://localhost:8001/api/docs>
+
+Register an account, upload a CSV or XLSX file, review its profile and map
+columns, then create an analysis. From there you can view charts and
+correlations, optionally generate AI insights, and save/download reports.
+
+### Useful Compose commands
+
+```powershell
+docker compose logs -f frontend
+docker compose logs -f backend
+docker compose logs -f db
+docker compose down
+```
+
+PostgreSQL data and uploaded files are stored in the named volumes `pg_data` and
+`uploaded_files`. `docker compose down` preserves both. Avoid
+`docker compose down --volumes` unless you intend to delete that data.
+
+## Features and workflow
+
+1. **Accounts and sessions:** Register, log in, log out, and update account
+   details. Passwords are hashed; authentication uses an HTTP-only session
+   cookie. Dataset and analysis access is scoped to the user's organization.
+2. **Dataset upload:** Upload CSV or XLSX files, view a preview and generated
+   profile, map columns, download the source, or delete a dataset. Limits are
+   25 MB per file, 100,000 rows, 300 columns, and 250 MB of uncompressed XLSX
+   contents.
+3. **Analytics:** Save an analysis for a dataset and inspect summary
+   statistics, numeric histograms, category charts, date trends, and
+   correlations where supported by the data.
+4. **AI insights (optional):** When `OPENAI_API_KEY` is configured, request and
+   save a generated insight. The prompt uses aggregate profile information and
+   column names; it does not include raw rows or categorical sample values.
+   OpenAI-compatible endpoints can be selected with `OPENAI_BASE_URL`.
+5. **History and reports:** Revisit saved analyses and insights, create saved
+   reports, and download report output as HTML or PDF.
+
+AI is an optional integration and does not prevent authentication, uploads,
+analytics, or reports from working when it is not configured.
+
+## System architecture
+
+```text
+Browser
+  | http://localhost:3000
+  v
+Next.js frontend (frontend/)
+  | credentialed API requests to http://localhost:8001/api
+  v
+FastAPI backend (backend/, host port 8001 -> container port 8000)
+  |-- SQLAlchemy / Alembic -----------------> PostgreSQL (db:5432)
+  |                                            named volume: pg_data
+  |-- dataset files ------------------------> persistent storage
+  |                                            named volume: uploaded_files
+  |-- optional aggregate-only AI request ---> OpenAI API
+  `-- report rendering ---------------------> HTML / PDF download
+```
+
+The browser uses host-facing URLs, while containers communicate over the
+Compose network. The frontend reads `NEXT_PUBLIC_API_URL`; the backend uses
+`DATABASE_URL` and the configured upload storage path. PostgreSQL is exposed on
+host port `5433` for local database tools. Alembic manages schema migrations.
+
+### Request and data flow
+
+1. The frontend sends authenticated requests to the FastAPI API.
+2. The API validates the session and scopes data access to the user's
+   organization.
+3. Dataset metadata, mappings, analyses, insights, and reports are persisted
+   in PostgreSQL. Uploaded source files are stored in the persistent file
+   volume.
+4. Analysis jobs derive profile metrics and chart data from the selected
+   dataset. Report rendering uses saved analysis results.
+5. Optional AI generation sends aggregate profile data and column names to the
+   configured provider; raw dataset rows are not sent as part of the prompt.
+
+## Development checks
+
+Run backend tests inside the backend container:
+
+```powershell
+docker compose exec -T backend pytest
+```
+
+Run frontend checks from `frontend/`:
+
+```powershell
 npm test
+npm run build
 ```
 
----
+## Troubleshooting
 
-## Important Notes
+- **Cannot connect to Docker:** Start Docker Desktop and wait for its Linux
+  engine, then retry `docker compose up --build --detach`.
+- **Backend health reports a database error:** Check that `db` is healthy,
+  verify the credentials in `.env` and `DATABASE_URL` agree, and inspect
+  `docker compose logs backend db`.
+- **Frontend cannot reach the API:** Confirm the backend is listening at
+  `http://localhost:8001` and that `NEXT_PUBLIC_API_URL` uses that host URL.
+- **Database tables are missing:** Run
+  `docker compose exec -T backend alembic upgrade head`.
+- **AI insights are unavailable:** Configure `OPENAI_API_KEY` in `.env` and
+  recreate the backend with `docker compose up -d --force-recreate backend` so
+  Docker applies the updated environment. Other features do not require this
+  key.
 
-- Keep `.env.example` in sync with `.env` whenever a new variable is added. Any variable present in one file must be present in the other.
-- **Never commit `.env`** to version control. It contains secrets. The `.gitignore` excludes it by default.
-- `OPENAI_API_KEY` is **optional for Phase 1**. Leave it empty until Phase 7 work begins.
+## Project layout
+
+```text
+backend/
+  app/
+    analytics/      Analysis calculations
+    api/            Authentication, datasets, analyses, insights, reports
+    core/           Configuration, database, and security
+    models/         Persistent data models
+    reports/        HTML and PDF rendering
+    services/       Dataset processing
+  alembic/          Database migrations
+  tests/            Backend workflow tests
+frontend/
+  app/              Next.js pages and layouts
+  components/       Shared UI and analysis components
+  lib/              API client and utilities
+  types/            API contracts
+infrastructure/
+  docker/           Backend and frontend Dockerfiles
+docker-compose.yml  Local multi-service setup
+.env.example        Environment variable template
+```
+
+## Security notes
+
+- Keep `.env` local; it contains credentials and is excluded from version
+  control.
+- Replace development secrets and database passwords before deployment.
+- The Compose setup is intended for local development. Production deployments
+  should use managed secrets, HTTPS, and appropriately secured database and
+  file storage.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@fontsource-variable/inter";
 import type { ReactNode } from "react";
 import { Providers } from "@/components/Providers";
 

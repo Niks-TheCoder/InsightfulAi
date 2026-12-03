@@ -251,9 +251,39 @@ The baseline migration does not implement the application schema. Remaining sugg
 All new application tables must include organization/workspace scoping and UUID relationships where applicable.
 
 ## 5. Current known issues
+### Dependencies
+
+- 11 npm audit vulnerabilities remain (fixes need breaking upgrades). Resolve before any public deployment. q
 
 ### Hosting and ports
+Redesign the UI of the frontend. This is a visual polish pass only.
+No new features, no backend changes.
 
+Current problem: it looks cheap and generic. Make it look like a
+premium, modern SaaS product.
+
+Design direction:
+- Font: Inter (use next/font/local or a build-safe approach, since
+  Google Fonts at build time failed earlier). Clear type scale.
+- One accent color (indigo) with a proper 50-900 scale defined as
+  Tailwind/CSS tokens, plus neutral grays. Full light and dark mode.
+- Soft off-white background, white cards, rounded-xl corners,
+  subtle borders and very soft shadows. Consistent 4/8px spacing.
+- Sidebar: clean, grouped nav with Lucide icons, clear active state,
+  subtle hover, collapsible on mobile. Logo area at the top.
+- Top bar: workspace selector, search placeholder, notifications,
+  profile avatar, theme toggle, all polished dropdowns.
+- Overview page: a welcome header, stat cards with icons, "Quick
+  upload" and "Quick analysis" cards, recent datasets/analyses
+  sections with good empty states (icon, short text, action button).
+  No fake numbers; show 0 or an empty state.
+- Smooth transitions on hover and theme change. Visible focus rings.
+- Use the existing shadcn-style components; add Card, Badge,
+  DropdownMenu, Avatar, Tooltip and Skeleton where useful.
+- Responsive on desktop, tablet and mobile. Accessible contrast.
+
+Keep all existing tests passing. Run the frontend build and tell me
+which files changed. Do not commit.
 Existing services already occupy common host ports.
 
 InsightFlow currently uses isolated host ports:
@@ -381,3 +411,5 @@ The final product will not be complete until all of the following are true:
 - Older dataset versions are identified.
 - Organization-level authorization is enforced everywhere.
 - No real report depends on fake data.
+
+- 11 npm audit vulnerabilities remain (fixes need breaking upgrades). Resolve before any public deployment.

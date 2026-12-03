@@ -1,0 +1,55 @@
+databases:
+  - name: insightflow-db
+    databaseName: insightflow
+    plan: free
+
+services:
+  - type: web
+    name: insightflow-backend
+    runtime: docker
+    dockerfilePath: ./infrastructure/docker/Dockerfile.backend
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: insightflow-db
+          property: connectionString
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: insightflow-backend
+          property: host
+      - key: NEXT_PUBLIC_API_URL
+        fromService:
+          type: web
+          name: insightflow-backend
+          property: host
+      - key: NEXT_PUBLIC_APP_NAME
+        value: InsightFlow AI
+      - key: CORS_ORIGINS
+        fromService:
+          type: web
+          name: insightflow-frontend
+          property: host
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: UPLOAD_DIR
+        value: /app/storage/uploads
+
+  - type: web
+    name: insightflow-frontend
+    runtime: docker
+    dockerfilePath: ./infrastructure/docker/Dockerfile.frontend
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: insightflow-backend
+          property: host
+      - key: NEXT_PUBLIC_APP_NAME
+        value: InsightFlow AI

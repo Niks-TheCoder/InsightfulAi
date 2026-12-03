@@ -3,11 +3,24 @@ FROM node:20-alpine
 WORKDIR /app
 
 COPY frontend/package*.json ./
-
-RUN npm config set strict-ssl false && npm ci && npm install --no-save --os=linux --cpu=x64 @next/swc-linux-x64-musl@14.2.33
-
+RUN npm ci
 COPY frontend/ .
+
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_APP_NAME=InsightFlow AI
+ARG BACKEND_URL
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME
+ENV BACKEND_URL=$BACKEND_URL
+RUN npm run build
+
+FROM node:20-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=0 /app/public ./public
+COPY --from=0 /app/.next/standalone ./
+COPY --from=0 /app/.next/static ./.next/static
 
 EXPOSE 3000
 
-CMD ["npm", "run", "dev"]
+CMD ["node", "server.js"]

@@ -1,119 +1,144 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Sun, Moon, Bell, ChevronDown, User, Building2 } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Building2, ChevronDown, LogOut, Menu, Moon, Settings, Sun } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useTheme } from "@/components/ThemeProvider";
-import { cn } from "@/lib/utils";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
-function useDropdown() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    if (open) document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [open]);
-
-  return { open, setOpen, ref };
+interface TopNavProps {
+  onMenuClick: () => void;
 }
 
-export function TopNav() {
+export function TopNav({ onMenuClick }: TopNavProps) {
   const { theme, toggleTheme } = useTheme();
-  const workspace = useDropdown();
-  const profile = useDropdown();
-  const notifications = useDropdown();
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const [logoutError, setLogoutError] = useState("");
+  const initials = user?.email.slice(0, 2).toUpperCase() ?? "IF";
+
+  async function handleLogout() {
+    setLogoutError("");
+    try {
+      await logout();
+      router.replace("/login");
+    } catch (error) {
+      setLogoutError(error instanceof Error ? error.message : "Could not sign out");
+    }
+  }
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-border bg-card px-6">
-      {/* Left: Workspace Selector */}
-      <div className="relative" ref={workspace.ref}>
-        <button
-          onClick={() => workspace.setOpen((o) => !o)}
-          className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800 transition-colors"
+    <header className="sticky top-0 z-30 flex h-[68px] shrink-0 items-center justify-between border-b border-border/80 bg-card/90 px-4 backdrop-blur-xl sm:px-6 lg:px-9">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="lg:hidden"
+          aria-label="Open navigation menu"
+          onClick={onMenuClick}
         >
-          <Building2 className="h-4 w-4" />
-          Default Workspace
-          <ChevronDown className="h-3 w-3 opacity-60" />
-        </button>
-        {workspace.open && (
-          <div className="absolute left-0 top-full z-50 mt-1 w-56 rounded-lg border border-border bg-card shadow-lg">
-            <div className="p-3 text-center text-sm text-muted-foreground">
-              No other workspaces yet
-            </div>
-          </div>
-        )}
+          <Menu className="h-[18px] w-[18px]" />
+        </Button>
+        <div className="flex items-center gap-2.5 rounded-lg px-2.5 py-2">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-card shadow-sm">
+            <Building2 className="h-3.5 w-3.5 text-primary-600 dark:text-primary-300" />
+          </span>
+          <span className="hidden max-w-[190px] truncate text-[13px] font-semibold text-foreground sm:inline">
+            My workspace
+          </span>
+        </div>
       </div>
 
-      {/* Right: Controls */}
-      <div className="flex items-center gap-2">
-        {/* Theme Toggle */}
-        <button
-          onClick={toggleTheme}
-          className="rounded-lg p-2 text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800 transition-colors"
-          aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-        >
-          {theme === "light" ? (
-            <Moon className="h-4 w-4" />
-          ) : (
-            <Sun className="h-4 w-4" />
-          )}
-        </button>
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 rounded-lg text-neutral-500 hover:text-foreground"
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              onClick={toggleTheme}
+            >
+              {theme === "light" ? (
+                <Moon className="h-[17px] w-[17px]" />
+              ) : (
+                <Sun className="h-[17px] w-[17px]" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            {theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+          </TooltipContent>
+        </Tooltip>
 
-        {/* Notification Bell */}
-        <div className="relative" ref={notifications.ref}>
-          <button
-            onClick={() => notifications.setOpen((o) => !o)}
-            className="rounded-lg p-2 text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800 transition-colors"
-            aria-label="Notifications"
-          >
-            <Bell className="h-4 w-4" />
-          </button>
-          {notifications.open && (
-            <div className="absolute right-0 top-full z-50 mt-1 w-72 rounded-lg border border-border bg-card shadow-lg">
-              <div className="border-b border-border px-4 py-3">
-                <p className="text-sm font-medium text-foreground">Notifications</p>
-              </div>
-              <div className="p-4 text-center text-sm text-muted-foreground">
-                No notifications yet
-              </div>
-            </div>
-          )}
-        </div>
+        <span className="mx-1 hidden h-7 w-px bg-border sm:block" />
 
-        {/* User Profile */}
-        <div className="relative" ref={profile.ref}>
-          <button
-            onClick={() => profile.setOpen((o) => !o)}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800 transition-colors"
-          >
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-100 dark:bg-primary-950">
-              <User className="h-4 w-4 text-primary-600 dark:text-primary-400" />
-            </div>
-            <ChevronDown className="h-3 w-3 opacity-60" />
-          </button>
-          {profile.open && (
-            <div className="absolute right-0 top-full z-50 mt-1 w-56 rounded-lg border border-border bg-card shadow-lg">
-              <div className="border-b border-border px-4 py-3">
-                <p className="text-sm font-medium text-foreground">Account</p>
-                <p className="text-xs text-muted-foreground">user@example.com</p>
-              </div>
-              <div className="p-1">
-                <button
-                  className="w-full rounded-md px-3 py-2 text-left text-sm text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800 transition-colors opacity-50 cursor-not-allowed"
-                  disabled
-                  title="Available after authentication is set up in Phase 2"
-                >
-                  Sign out
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className="h-10 gap-2 rounded-lg px-1.5 text-left hover:bg-muted sm:px-2"
+              aria-label="Open account menu"
+            >
+              <Avatar initials={initials} className="h-8 w-8" />
+              <span className="hidden min-w-0 sm:block">
+                <span className="block text-xs font-semibold leading-4 text-foreground">
+                  Account
+                </span>
+                <span className="block max-w-[160px] truncate text-[10px] leading-4 text-muted-foreground">
+                  {user?.email}
+                </span>
+              </span>
+              <ChevronDown className="hidden h-3.5 w-3.5 text-muted-foreground sm:block" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64">
+            <DropdownMenuLabel className="px-3 py-2.5 normal-case tracking-normal">
+              <span className="flex items-center gap-2.5">
+                <Avatar initials={initials} className="h-9 w-9" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-foreground">Signed in</span>
+                  <span className="mt-0.5 block truncate text-xs font-normal text-muted-foreground">
+                    {user?.email}
+                  </span>
+                </span>
+              </span>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/settings">
+                <Settings className="h-4 w-4" />
+                Account settings
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={(event) => {
+                event.preventDefault();
+                void handleLogout();
+              }}
+            >
+              <LogOut className="h-4 w-4" />
+              Sign out
+            </DropdownMenuItem>
+            {logoutError && (
+              <p role="alert" className="px-3 py-2 text-xs text-error-700 dark:text-error-500">
+                {logoutError}
+              </p>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

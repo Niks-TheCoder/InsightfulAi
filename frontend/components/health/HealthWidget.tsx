@@ -2,6 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, XCircle, Loader2, Server } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface HealthResponse {
   status: string;
@@ -34,37 +36,46 @@ export function HealthWidget() {
   });
 
   return (
-    <div className="inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm">
-      <Server className="h-4 w-4 shrink-0 text-muted-foreground" />
+    <div
+      role="status"
+      aria-live="polite"
+      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-3 py-2 shadow-sm"
+    >
+      <Server className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
 
       {isLoading && (
         <>
-          <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-          <span className="text-sm text-muted-foreground">Checking backend…</span>
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-primary-500" />
+          <span className="text-xs font-medium text-muted-foreground">Checking backend…</span>
+          <Skeleton className="h-2 w-8" />
         </>
       )}
 
       {!isLoading && !isError && data && (
         <>
-          <CheckCircle2 className="h-4 w-4 text-success-500" />
-          <span className="text-sm font-medium text-foreground">
+          <Badge variant="success" className="border-0 px-2 py-0.5">
+            <CheckCircle2 className="h-3 w-3" />
             Backend: ok
-          </span>
+          </Badge>
           {data.database === "ok" && (
-            <span className="text-xs text-muted-foreground">· Database: ok</span>
+            <span className="hidden text-xs text-muted-foreground sm:inline">
+              · Database: ok
+            </span>
           )}
           {data.database !== "ok" && (
-            <span className="text-xs text-warning-500">· Database: unavailable</span>
+            <Badge variant="outline" className="border-warning-500/30 text-warning-700 dark:text-warning-500">
+              Database unavailable
+            </Badge>
           )}
         </>
       )}
 
       {!isLoading && isError && (
         <>
-          <XCircle className="h-4 w-4 text-error-500" />
-          <span className="text-sm text-error-500">
+          <Badge variant="outline" className="border-error-500/30 text-error-700 dark:text-error-500">
+            <XCircle className="h-3 w-3" />
             {error?.message ?? "Backend unreachable"}
-          </span>
+          </Badge>
         </>
       )}
     </div>

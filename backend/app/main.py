@@ -3,7 +3,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.core.config import settings
+from app.api.analyses import router as analyses_router
+from app.api.auth import router as auth_router
+from app.api.datasets import router as datasets_router
 from app.api.health import router as health_router
+from app.api.insights import router as insights_router
+from app.api.reports import router as reports_router
 
 
 def create_application() -> FastAPI:
@@ -27,6 +32,11 @@ def create_application() -> FastAPI:
 
     # Routers — all routes under /api prefix
     application.include_router(health_router, prefix="/api")
+    application.include_router(auth_router, prefix="/api")
+    application.include_router(datasets_router, prefix="/api")
+    application.include_router(analyses_router, prefix="/api")
+    application.include_router(insights_router, prefix="/api")
+    application.include_router(reports_router, prefix="/api")
 
     @application.exception_handler(404)
     async def not_found_handler(request, exc):
