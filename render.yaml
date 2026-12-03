@@ -17,17 +17,13 @@ services:
           name: insightflow-db
           property: connectionString
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: insightflow-backend
-          property: host
+        value: http://localhost:8000
+      - key: NEXT_PUBLIC_API_URL
+        value: /
       - key: NEXT_PUBLIC_APP_NAME
         value: InsightFlow AI
       - key: CORS_ORIGINS
-        fromService:
-          type: web
-          name: insightflow-frontend
-          property: host
+        value: http://localhost:3000
       - key: SECRET_KEY
         generateValue: true
       - key: COOKIE_SECURE
