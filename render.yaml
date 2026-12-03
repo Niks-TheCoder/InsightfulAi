@@ -7,6 +7,7 @@ services:
   - type: web
     name: insightflow-backend
     runtime: docker
+    plan: free
     dockerfilePath: ./infrastructure/docker/Dockerfile.backend
     dockerContext: .
     healthCheckPath: /api/health
@@ -16,11 +17,6 @@ services:
           name: insightflow-db
           property: connectionString
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: insightflow-backend
-          property: host
-      - key: NEXT_PUBLIC_API_URL
         fromService:
           type: web
           name: insightflow-backend
@@ -42,6 +38,7 @@ services:
   - type: web
     name: insightflow-frontend
     runtime: docker
+    plan: free
     dockerfilePath: ./infrastructure/docker/Dockerfile.frontend
     dockerContext: .
     healthCheckPath: /

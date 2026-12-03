@@ -9,11 +9,14 @@ const nextConfig = {
     if (!backendUrl) {
       return [];
     }
+    const normalizedBackendUrl = /^https?:\/\//i.test(backendUrl)
+      ? backendUrl
+      : `https://${backendUrl}`;
 
     return [
       {
         source: "/api/:path*",
-        destination: `${backendUrl.replace(/\/$/, "")}/api/:path*`,
+        destination: `${normalizedBackendUrl.replace(/\/$/, "")}/api/:path*`,
       },
     ];
   },

@@ -9,7 +9,11 @@ export class ApiError extends Error {
 }
 
 export const apiBaseUrl =
-  process.env.NEXT_PUBLIC_API_URL ?? "";
+  process.env.NEXT_PUBLIC_API_URL
+    ? (/^https?:\/\//i.test(process.env.NEXT_PUBLIC_API_URL)
+        ? process.env.NEXT_PUBLIC_API_URL
+        : `https://${process.env.NEXT_PUBLIC_API_URL}`)
+    : "";
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
