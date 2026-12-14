@@ -19,11 +19,11 @@ services:
       - key: BACKEND_URL
         value: http://localhost:8000
       - key: NEXT_PUBLIC_API_URL
-        value: /
+        value: ""
       - key: NEXT_PUBLIC_APP_NAME
         value: InsightFlow AI
       - key: CORS_ORIGINS
-        value: http://localhost:3000
+        value: ""
       - key: SECRET_KEY
         generateValue: true
       - key: COOKIE_SECURE
@@ -43,6 +43,8 @@ services:
         fromService:
           type: web
           name: insightflow-backend
-          property: host
+          property: url
+      - key: NEXT_PUBLIC_API_URL
+        value: ""
       - key: NEXT_PUBLIC_APP_NAME
         value: InsightFlow AI

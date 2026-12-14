@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { apiBaseUrl } from "@/lib/api";
 import { HealthWidget } from "./HealthWidget";
 
 function renderWidget() {
@@ -16,10 +17,6 @@ function renderWidget() {
 }
 
 describe("HealthWidget", () => {
-  beforeEach(() => {
-    process.env.NEXT_PUBLIC_API_URL = "http://localhost:8001";
-  });
-
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -56,7 +53,7 @@ describe("HealthWidget", () => {
 
     expect(await screen.findByText("Backend: ok")).toBeTruthy();
     expect(screen.getByText("· Database: ok")).toBeTruthy();
-    expect(fetch).toHaveBeenCalledWith("http://localhost:8001/api/health");
+    expect(fetch).toHaveBeenCalledWith(`${apiBaseUrl}/api/health`);
   });
 
   it("shows the backend error when the health endpoint fails", async () => {

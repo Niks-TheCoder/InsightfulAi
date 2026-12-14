@@ -52,6 +52,27 @@ Register an account, upload a CSV or XLSX file, review its profile and map
 columns, then create an analysis. From there you can view charts and
 correlations, optionally generate AI insights, and save/download reports.
 
+## Deploy publicly with Render
+
+The application needs a Next.js frontend, a FastAPI backend, and PostgreSQL.
+The included [`render.yaml`](./render.yaml) creates those services together;
+Netlify alone would host only the frontend and would still require separate
+backend, database, and persistent upload storage.
+
+1. Push this repository to GitHub.
+2. In the [Render Dashboard](https://dashboard.render.com/), choose **New**
+   then **Blueprint**, and connect the repository.
+3. Keep the generated `SECRET_KEY` value private. Add `OPENAI_API_KEY` to the
+   backend service only if you want AI insights.
+4. Wait for the backend health check and frontend deploy to complete. Open the
+   frontend service's `onrender.com` URL in Chrome.
+
+The Blueprint uses free plans for a quick demo. Free services can sleep, free
+PostgreSQL databases expire, and files saved on the backend's local filesystem
+are not durable across service replacement. Before storing real user data,
+upgrade to plans with persistent storage and attach a disk to the backend at
+`/app/storage/uploads` (the configured `UPLOAD_DIR`).
+
 ### Useful Compose commands
 
 ```powershell

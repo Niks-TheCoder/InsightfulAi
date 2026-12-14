@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, XCircle, Loader2, Server } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { apiBaseUrl } from "@/lib/api";
 
 interface HealthResponse {
   status: string;
@@ -12,11 +13,7 @@ interface HealthResponse {
 }
 
 async function fetchHealth(): Promise<HealthResponse> {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-  if (!apiUrl) {
-    throw new Error("NEXT_PUBLIC_API_URL is not configured");
-  }
-  const response = await fetch(`${apiUrl}/api/health`);
+  const response = await fetch(`${apiBaseUrl}/api/health`);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     throw new Error(
